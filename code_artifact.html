@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>실전 기본 여행 영어회화 챌린지</title>
+  <style>
+    /* ================================
+       디자인 토큰: 따뜻하고 깔끔한 모바일 카드 UI
+    ================================ */
+    :root {
+      --bg-top: #FBF6EE;
+      --bg-bottom: #EEF5F2;
+      --card: #FFFFFF;
+      --primary: #1F6F78;
+      --primary-dark: #165259;
+      --primary-soft: #E6F3F4;
+      --accent: #E07A5F;
+      --accent-soft: #FCECE7;
+      --success: #2A9D8F;
+      --success-soft: #E6F6F4;
+      --warn: #D9822B;
+      --warn-soft: #FDF3E7;
+      --text-main: #2B2A28;
+      --text-sub: #6E6A63;
+      --border: #E8E1D5;
+      --shadow-sm: 0 2px 8px rgba(43, 42, 40, 0.05);
+      --shadow-md: 0 10px 28px rgba(43, 42, 40, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+
+    /* 상단 헤더 / HUD */
+    .hud {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill.score {
+      background: var(--warn-soft);
+      color: #9C5A16;
+    }
+
+    .pill.streak {
+      background: var(--accent-soft);
+      color: #B44D32;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #EFE9DF;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 메인 카드 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #E8F4F5 0%, #FDF4EC 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-emoji {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 0.87rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* 문제 영역 */
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F4EFE7;
+      color: var(--text-main);
+    }
+
+    .mode-badge.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scene-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #F7F2EA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .scene-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .scene-sub {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .prompt-box {
+      background: #FAF7F2;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .prompt-box .question-line {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* 힌트 토글 */
+    .hint-area {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hint-toggle-btn {
+      align-self: flex-start;
+      border: 1px dashed var(--warn);
+      background: var(--warn-soft);
+      color: #9C5A16;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hint-content {
+      background: var(--warn-soft);
+      border: 1px solid #F1D8B8;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #7D460F;
+      display: none;
+    }
+
+    .hint-content.show {
+      display: block;
+    }
+
+    /* 객관식 버튼 */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #F4FAFB;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #165B53;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #9A3B23;
+    }
+
+    /* 빈칸/텍스트 입력 영역 */
+    .typing-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentence-template {
+      background: #F2F7F8;
+      border: 1px solid #CFE2E4;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+
+    .word-chip {
+      border: 1.5px solid #C8D9DC;
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .word-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .word-chip:active {
+      transform: scale(0.95);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #C8D9DC;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 111, 120, 0.14);
+    }
+
+    /* 피드백 카드 */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border: 1.5px solid #9AD5CE;
+    }
+
+    .feedback-box.retry {
+      background: var(--accent-soft);
+      border: 1.5px solid #F0B6A6;
+    }
+
+    .feedback-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .feedback-sentence {
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .feedback-en {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .feedback-ko {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* 버튼 스타일 */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--primary) 0%, #2A8C96 100%);
+      box-shadow: 0 6px 14px rgba(31, 111, 120, 0.22);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-speak {
+      align-self: flex-start;
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-speak:active {
+      transform: scale(0.96);
+    }
+
+    /* 엔딩 화면 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .summary-stat {
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+    }
+
+    .summary-num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .summary-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .review-item {
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-item.missed {
+      background: var(--accent-soft);
+      border-color: #F0B6A6;
+    }
+
+    .review-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .review-en {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .review-ko {
+      font-size: 0.79rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .review-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #B44D32;
+      margin-bottom: 2px;
+    }
+
+    .review-speak-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--primary);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(43, 42, 40, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 진행 상태 HUD -->
+    <header class="hud" id="hud" style="display: none;">
+      <div class="hud-top">
+        <div class="hud-pills">
+          <span class="pill" id="hudStep">1 / 10</span>
+          <span class="pill score" id="hudScore">점수 0</span>
+          <span class="pill streak" id="hudStreak">연속 0🔥</span>
+        </div>
+        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-sub);">무음 기본 모드</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="mainArea"></main>
+
+    <div class="footer-note">
+      발음 듣기는 필요할 때만 버튼을 눌러 재생할 수 있습니다 (기본 음소거) ✈️
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast">결과가 복사되었어요!</div>
+
+  <script>
+    /* ============================================
+       10개 필수 기본 여행 영어회화 시나리오
+       홀수: 쉬운 4지 선다 / 짝수: 단어 뱅크 빈칸 입력
+    ============================================ */
+    const SCENARIOS = [
+      {
+        id: 1,
+        icon: "🛂",
+        title: "입국 심사",
+        enTitle: "Immigration",
+        mode: "choice",
+        situation: "공항 입국 심사관이 방문 목적을 묻습니다.\n\"What is the purpose of your visit?\"",
+        question: "관광하러 왔다고 가장 자연스럽게 답해 보세요.",
+        hint: "관광 = sightseeing (싸이트시잉)",
+        options: [
+          "I'm here for sightseeing.",
+          "I want a coffee, please.",
+          "Where is the train station?",
+          "How much is this bag?"
+        ],
+        answerIndex: 0,
+        fullEn: "I'm here for sightseeing.",
+        koMeaning: "관광하러 왔습니다."
+      },
+      {
+        id: 2,
+        icon: "🏨",
+        title: "호텔 체크인",
+        enTitle: "Hotel Check-in",
+        mode: "typing",
+        situation: "호텔 프런트 데스크에 도착했습니다. 예약해 둔 방이 있다고 말해 보세요.",
+        question: "빈칸에 알맞은 단어를 고르거나 직접 입력하세요.",
+        template: "I have a _______.",
+        hint: "예약 = reservation",
+        wordBank: ["reservation", "menu", "ticket", "passport"],
+        accepted: ["reservation", "a reservation", "i have a reservation", "i have a reservation."],
+        fullEn: "I have a reservation.",
+        koMeaning: "예약했습니다."
+      },
+      {
+        id: 3,
+        icon: "🚆",
+        title: "교통권 구매",
+        enTitle: "Buying a Ticket",
+        mode: "choice",
+        situation: "기차역 매표소에서 로마로 가는 표 2장을 사려고 합니다.",
+        question: "정중하고 간단하게 티켓 2장을 요청해 보세요.",
+        hint: "Two tickets to [목적지], please.",
+        options: [
+          "Can I have the bill, please?",
+          "Two tickets to Rome, please.",
+          "I need some medicine.",
+          "It is too expensive."
+        ],
+        answerIndex: 1,
+        fullEn: "Two tickets to Rome, please.",
+        koMeaning: "로마행 표 두 장 주세요."
+      },
+      {
+        id: 4,
+        icon: "🍝",
+        title: "식당 주문",
+        enTitle: "Ordering Food",
+        mode: "typing",
+        situation: "식당 자리에 앉았습니다. 먼저 메뉴판을 달라고 요청해 보세요.",
+        question: "빈칸에 알맞은 단어를 고르거나 직접 입력하세요.",
+        template: "Can I have a _______, please?",
+        hint: "메뉴판 = menu",
+        wordBank: ["bill", "menu", "room", "map"],
+        accepted: ["menu", "a menu", "can i have a menu, please", "can i have a menu, please?", "can i have a menu please"],
+        fullEn: "Can I have a menu, please?",
+        koMeaning: "메뉴판 좀 주실 수 있나요?"
+      },
+      {
+        id: 5,
+        icon: "☕",
+        title: "카페 / 젤라토 주문",
+        enTitle: "Cafe / Gelato",
+        mode: "choice",
+        situation: "이탈리아 카페 카운터 앞에서 에스프레소 한 잔을 주문합니다.",
+        question: "가장 짧고 자연스러운 주문 표현은 무엇일까요?",
+        hint: "One [메뉴], please.",
+        options: [
+          "One espresso, please.",
+          "Where is the gate?",
+          "I lost my key.",
+          "Open the door, please."
+        ],
+        answerIndex: 0,
+        fullEn: "One espresso, please.",
+        koMeaning: "에스프레소 한 잔 주세요."
+      },
+      {
+        id: 6,
+        icon: "🚻",
+        title: "길 묻기",
+        enTitle: "Asking Directions",
+        mode: "typing",
+        situation: "박물관을 구경하던 중 화장실이 급합니다. 직원에게 물어보세요.",
+        question: "빈칸에 알맞은 단어를 고르거나 직접 입력하세요.",
+        template: "Where is the _______?",
+        hint: "화장실 = restroom (또는 bathroom)",
+        wordBank: ["restroom", "breakfast", "window", "bag"],
+        accepted: ["restroom", "bathroom", "toilet", "where is the restroom", "where is the restroom?", "where is the bathroom", "where is the bathroom?"],
+        fullEn: "Where is the restroom?",
+        koMeaning: "화장실이 어디인가요?"
+      },
+      {
+        id: 7,
+        icon: "🛍️",
+        title: "쇼핑 / 가격 묻기",
+        enTitle: "Shopping",
+        mode: "choice",
+        situation: "기념품 가게에서 마음에 드는 가죽 지갑을 발견했습니다.",
+        question: "가격을 물어보는 가장 기본적인 표현은?",
+        hint: "How much = 얼마",
+        options: [
+          "What time is it?",
+          "Nice to meet you.",
+          "How much is this?",
+          "I'm from Korea."
+        ],
+        answerIndex: 2,
+        fullEn: "How much is this?",
+        koMeaning: "이거 얼마예요?"
+      },
+      {
+        id: 8,
+        icon: "🧾",
+        title: "계산서 요청",
+        enTitle: "Asking for the Bill",
+        mode: "typing",
+        situation: "식사를 맛있게 마쳤습니다. 직원을 불러 계산서를 요청해 보세요.",
+        question: "빈칸에 알맞은 단어를 고르거나 직접 입력하세요.",
+        template: "Can I have the _______, please?",
+        hint: "계산서 = bill 또는 check",
+        wordBank: ["bill", "ticket", "water", "towel"],
+        accepted: ["bill", "check", "the bill", "check, please", "check please", "check, please.", "can i have the bill, please", "can i have the bill, please?"],
+        fullEn: "Can I have the bill, please?",
+        koMeaning: "계산서 좀 주실 수 있나요?"
+      },
+      {
+        id: 9,
+        icon: "💊",
+        title: "약국 / 도움 요청",
+        enTitle: "Help / Pharmacy",
+        mode: "choice",
+        situation: "갑자기 두통이 생겨 약국에 들어갔습니다.",
+        question: "약이 좀 필요하다고 말하려면 어떻게 해야 할까요?",
+        hint: "약 = medicine",
+        options: [
+          "I need some medicine.",
+          "This is delicious!",
+          "Can I sit here?",
+          "I like this color."
+        ],
+        answerIndex: 0,
+        fullEn: "I need some medicine.",
+        koMeaning: "약이 좀 필요해요."
+      },
+      {
+        id: 10,
+        icon: "🛫",
+        title: "택스리펀 / 공항",
+        enTitle: "Tax Refund / Airport",
+        mode: "typing",
+        situation: "출국 수속과 택스리펀을 마쳤습니다. 이제 탑승구를 찾아야 합니다.",
+        question: "빈칸에 알맞은 단어를 고르거나 직접 입력하세요.",
+        template: "Where is the boarding _______?",
+        hint: "탑승구 = boarding gate",
+        wordBank: ["gate", "table", "chair", "spoon"],
+        accepted: ["gate", "boarding gate", "where is the boarding gate", "where is the boarding gate?"],
+        fullEn: "Where is the boarding gate?",
+        koMeaning: "탑승구가 어디인가요?"
+      }
+    ];
+
+    /* ============================================
+       게임 상태
+    ============================================ */
+    let state = {
+      index: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      results: [] // { id, fullEn, koMeaning, isCorrect }
+    };
+
+    const mainArea = document.getElementById("mainArea");
+    const hud = document.getElementById("hud");
+
+    /* ============================================
+       선택형 발음 듣기 (Web Speech API - 기본 무음)
+    ============================================ */
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저는 음성 읽기를 지원하지 않습니다.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("발음을 재생할 수 없습니다.");
+      }
+    }
+
+    function updateHud() {
+      const currentNum = Math.min(state.index + 1, SCENARIOS.length);
+      document.getElementById("hudStep").textContent = `${currentNum} / ${SCENARIOS.length}`;
+      document.getElementById("hudScore").textContent = `점수 ${state.score}`;
+      document.getElementById("hudStreak").textContent = `연속 ${state.streak}🔥`;
+      const pct = Math.round((state.index / SCENARIOS.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    /* ============================================
+       시작 화면
+    ============================================ */
+    function renderStart() {
+      hud.style.display = "none";
+      mainArea.innerHTML = `
+        <section class="card">
+          <div class="hero-box">
+            <div class="hero-emoji">✈️🗣️</div>
+            <h1 class="hero-title">실전 기본 여행 영어회화 챌린지</h1>
+            <p class="hero-sub">초보 여행자를 위한 짧고 자연스러운 필수 영어 10문장 연습</p>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature-item">✅ 입국 심사부터 공항 탑승구까지 핵심 10단계</div>
+            <div class="feature-item">✅ 쉬운 객관식 + 단어 뱅크 빈칸 채우기 번갈아 진행</div>
+            <div class="feature-item">✅ 틀려도 괜찮아요! 라이프 차감 없이 끝까지 학습</div>
+            <div class="feature-item">🔇 조용한 텍스트 플레이 (발음 듣기는 버튼 클릭 시에만 재생)</div>
+          </div>
+
+          <button class="btn-primary" type="button" onclick="startGame()">도전 시작하기 →</button>
+        </section>
+      `;
+    }
+
+    function startGame() {
+      state = {
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        answered: false,
+        results: []
+      };
+      hud.style.display = "flex";
+      renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================
+       단계 렌더링
+    ============================================ */
+    function renderStage() {
+      if (state.index >= SCENARIOS.length) {
+        renderEnding();
+        return;
+      }
+
+      state.answered = false;
+      updateHud();
+      const s = SCENARIOS[state.index];
+      const isTyping = s.mode === "typing";
+
+      let interactHtml = "";
+      if (isTyping) {
+        interactHtml = `
+          <div class="typing-box">
+            <div class="sentence-template">${s.template}</div>
+            <div class="word-bank">
+              ${s.wordBank.map(w => `
+                <button type="button" class="word-chip" onclick="fillWord('${w}')">${w}</button>
+              `).join("")}
+            </div>
+            <input
+              type="text"
+              id="answerInput"
+              class="text-input"
+              placeholder="단어를 누르거나 직접 입력해 보세요"
+              autocomplete="off"
+              onkeydown="if(event.key==='Enter'){submitTyping();}"
+            />
+            <button class="btn-primary" id="submitTypingBtn" type="button" onclick="submitTyping()">정답 확인</button>
+          </div>
+        `;
+      } else {
+        interactHtml = `
+          <div class="options-list" id="optionsList">
+            ${s.options.map((opt, idx) => `
+              <button type="button" class="option-btn" data-idx="${idx}" onclick="selectChoice(${idx})">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      mainArea.innerHTML = `
+        <section class="card">
+          <div class="stage-meta">
+            <span class="mode-badge ${isTyping ? "type" : ""}">${isTyping ? "✍️ 빈칸 입력" : "🎯 4지 선다"}</span>
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-sub);">${s.id} / ${SCENARIOS.length}단계</span>
+          </div>
+
+          <div class="scene-header">
+            <div class="scene-icon">${s.icon}</div>
+            <div>
+              <h2 class="scene-title">${s.title}</h2>
+              <span class="scene-sub">${s.enTitle}</span>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div style="white-space: pre-line;">${s.situation}</div>
+            <div class="question-line">Q. ${s.question}</div>
+          </div>
+
+          <div class="hint-area">
+            <button type="button" class="hint-toggle-btn" onclick="toggleHint()">💡 힌트 보기</button>
+            <div class="hint-content" id="hintContent">${s.hint}</div>
+          </div>
+
+          ${interactHtml}
+
+          <div id="feedbackSlot"></div>
+        </section>
+      `;
+    }
+
+    function toggleHint() {
+      const el = document.getElementById("hintContent");
+      if (el) el.classList.toggle("show");
+    }
+
+    function fillWord(word) {
+      if (state.answered) return;
+      const input = document.getElementById("answerInput");
+      if (input) {
+        input.value = word;
+        input.focus();
+      }
+    }
+
+    /* ============================================
+       정답 처리
+    ============================================ */
+    function selectChoice(idx) {
+      if (state.answered) return;
+      const s = SCENARIOS[state.index];
+      const isCorrect = idx === s.answerIndex;
+
+      document.querySelectorAll(".option-btn").forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === s.answerIndex) btn.classList.add("correct");
+        else if (i === idx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      recordResult(isCorrect, s);
+    }
+
+    function submitTyping() {
+      if (state.answered) return;
+      const s = SCENARIOS[state.index];
+      const input = document.getElementById("answerInput");
+      const raw = (input ? input.value : "").trim().toLowerCase().replace(/\s+/g, " ");
+
+      if (!raw) {
+        showToast("단어를 고르거나 입력해 주세요!");
+        return;
+      }
+
+      const normalized = raw.replace(/[.,!?]/g, "");
+      const isCorrect = s.accepted.some(ans => ans.toLowerCase().replace(/[.,!?]/g, "") === normalized);
+
+      if (input) input.disabled = true;
+      const btn = document.getElementById("submitTypingBtn");
+      if (btn) btn.style.display = "none";
+
+      recordResult(isCorrect, s);
+    }
+
+    function recordResult(isCorrect, scenario) {
+      state.answered = true;
+      if (isCorrect) {
+        state.score += 10;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      state.results.push({
+        id: scenario.id,
+        title: scenario.title,
+        fullEn: scenario.fullEn,
+        koMeaning: scenario.koMeaning,
+        isCorrect
+      });
+
+      updateHud();
+
+      const slot = document.getElementById("feedbackSlot");
+      const isLast = state.index + 1 >= SCENARIOS.length;
+      const safeText = scenario.fullEn.replace(/'/g, "\\'");
+
+      slot.innerHTML = `
+        <div class="feedback-box ${isCorrect ? "ok" : "retry"}">
+          <p class="feedback-title">${isCorrect ? "🎉 좋아요! 자연스러운 표현이에요." : "💡 아쉬워요! 이 표현을 기억해 보세요."}</p>
+          <div class="feedback-sentence">
+            <div class="feedback-en">${scenario.fullEn}</div>
+            <div class="feedback-ko">${scenario.koMeaning}</div>
+          </div>
+          <button type="button" class="btn-speak" onclick="speakEnglish('${safeText}')">🔊 발음 듣기</button>
+          <button type="button" class="btn-primary" onclick="nextStage()">${isLast ? "최종 결과 보기 🏁" : "다음 단계로 →"}</button>
+        </div>
+      `;
+    }
+
+    function nextStage() {
+      state.index += 1;
+      renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================
+       엔딩 / 결과 복습 화면
+    ============================================ */
+    function getTravelTitle(score) {
+      if (score >= 90) return { title: "자신만만 여행가 🏆", desc: "기본 여행 영어회화를 완벽하게 익히셨어요!" };
+      if (score >= 70) return { title: "든든한 자유여행자 ✈️", desc: "실전 여행에서도 무리 없이 소통할 수 있어요." };
+      return { title: "여행 영어 입문 성공! 🌱", desc: "좋은 시작이에요! 아래 표현들을 한 번 더 복습해 보세요." };
+    }
+
+    function renderEnding() {
+      document.getElementById("progressFill").style.width = "100%";
+      document.getElementById("hudStep").textContent = "완료!";
+
+      const correctCount = state.results.filter(r => r.isCorrect).length;
+      const info = getTravelTitle(state.score);
+
+      window._shareText = [
+        `[실전 기본 여행 영어회화 챌린지 ✈️]`,
+        `• 결과 타이틀: ${info.title}`,
+        `• 점수: ${state.score}점 (${correctCount}/${SCENARIOS.length} 정답)`,
+        `• 최고 연속 정답: ${state.maxStreak}회`,
+        `오늘 배운 핵심 문장: "Can I have the bill, please?"`,
+        `나도 가볍게 연습해 보기!`
+      ].join("\n");
+
+      const missedItems = state.results.filter(r => !r.isCorrect);
+      const reviewItems = missedItems.length > 0 ? missedItems : state.results;
+      const reviewTitle = missedItems.length > 0
+        ? `틀린 표현 다시 보기 (${missedItems.length}개)`
+        : "핵심 표현 전체 복습 (10개)";
+
+      mainArea.innerHTML = `
+        <section class="card">
+          <div class="hero-box">
+            <div class="hero-emoji">🎉</div>
+            <h2 class="hero-title">${info.title}</h2>
+            <p class="hero-sub">${info.desc}</p>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <div class="summary-num">${state.score}</div>
+              <div class="summary-label">최종 점수</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-num">${correctCount}/${SCENARIOS.length}</div>
+              <div class="summary-label">정답 수</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-num">${state.maxStreak}</div>
+              <div class="summary-label">최고 연속</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:0.9rem; font-weight:800; color:var(--text-main);">📘 ${reviewTitle}</div>
+            <div class="review-list">
+              ${reviewItems.map(item => {
+                const safeText = item.fullEn.replace(/'/g, "\\'");
+                return `
+                  <div class="review-item ${item.isCorrect ? "" : "missed"}">
+                    <div class="review-text">
+                      ${item.isCorrect ? "" : `<span class="review-tag">다시 보기 · ${item.title}</span>`}
+                      <span class="review-en">${item.fullEn}</span>
+                      <span class="review-ko">${item.koMeaning}</span>
+                    </div>
+                    <button type="button" class="review-speak-btn" onclick="speakEnglish('${safeText}')" aria-label="발음 듣기">🔊</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="copyShareResult()">📋 결과 복사하기</button>
+          <button type="button" class="btn-secondary" onclick="startGame()">다시 도전하기 🔄</button>
+        </section>
+      `;
+    }
+
+    function copyShareResult() {
+      const text = window._shareText || "";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("결과가 복사되었어요! 카카오톡에 붙여넣어 보세요.");
+      } catch (e) {
+        showToast("복사에 실패했습니다.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    renderStart();
+  </script>
+</body>
+</html>
